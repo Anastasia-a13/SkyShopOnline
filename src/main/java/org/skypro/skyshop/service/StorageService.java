@@ -1,5 +1,6 @@
 package org.skypro.skyshop.service;
 
+import org.skypro.skyshop.exeption.NoSuchProductException;
 import org.skypro.skyshop.model.article.Article;
 import org.skypro.skyshop.model.product.DiscountProduct;
 import org.skypro.skyshop.model.product.FixPriceProduct;
@@ -59,5 +60,10 @@ public class StorageService {
 
     public Optional<Product> getProductById(UUID id) {
         return Optional.ofNullable(products.get(id));
+    }
+
+    public Product getProductByIdOrThrow(UUID id) {
+        return getProductById(id)
+                .orElseThrow(() -> new NoSuchProductException("Товар с ID " + id + " не найден"));
     }
 }
