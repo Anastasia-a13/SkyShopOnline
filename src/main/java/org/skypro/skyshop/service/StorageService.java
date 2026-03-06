@@ -22,15 +22,24 @@ public class StorageService {
     }
 
     private void createTestData() {
-        products.put(UUID.randomUUID(), new DiscountProduct(UUID.randomUUID(), "Велосипед", 25990, 30));
-        products.put(UUID.randomUUID(), new SimpleProduct(UUID.randomUUID(), "Коньки", 7990));
-        products.put(UUID.randomUUID(), new FixPriceProduct(UUID.randomUUID(), "Мяч"));
-        products.put(UUID.randomUUID(), new SimpleProduct(UUID.randomUUID(), "Гантель", 890));
-        products.put(UUID.randomUUID(), new DiscountProduct(UUID.randomUUID(), "Штанга", 11990, 15));
-        products.put(UUID.randomUUID(), new SimpleProduct(UUID.randomUUID(), "Ракетка", 3890));
-        articles.put(UUID.randomUUID(), new Article(UUID.randomUUID(), "Как выбрать велосипед", "Перед покупкой обратите внимание на количество скоростей и качество материалов"));
-        articles.put(UUID.randomUUID(), new Article(UUID.randomUUID(), "Мячи: какие виды бывают", "В продаж можно встретить баскетбольные, теннисные, футбольные и много других видов мячей"));
-        articles.put(UUID.randomUUID(), new Article(UUID.randomUUID(), "Скидка на штанги!", "Весь декабрь штанга будет продаваться со скидкой -15%"));
+        UUID bikeId = UUID.randomUUID();
+        products.put(bikeId, new DiscountProduct(bikeId, "Велосипед", 25990, 30));
+        UUID skatesId = UUID.randomUUID();
+        products.put(skatesId, new SimpleProduct(skatesId, "Коньки", 7990));
+        UUID ballId = UUID.randomUUID();
+        products.put(ballId, new FixPriceProduct(ballId, "Мяч"));
+        UUID dumbbellId = UUID.randomUUID();
+        products.put(dumbbellId, new SimpleProduct(dumbbellId, "Гантель", 890));
+        UUID barbellId = UUID.randomUUID();
+        products.put(barbellId, new DiscountProduct(barbellId, "Штанга", 11990, 15));
+        UUID racketId = UUID.randomUUID();
+        products.put(racketId, new SimpleProduct(racketId, "Ракетка", 3890));
+        UUID bikeArticleId = UUID.randomUUID();
+        articles.put(bikeArticleId, new Article(bikeArticleId, "Как выбрать велосипед", "Перед покупкой обратите внимание на количество скоростей и качество материалов"));
+        UUID ballArticleId = UUID.randomUUID();
+        articles.put(ballArticleId, new Article(ballArticleId, "Мячи: какие виды бывают", "В продаж можно встретить баскетбольные, теннисные, футбольные и много других видов мячей"));
+        UUID barbellArticleId = UUID.randomUUID();
+        articles.put(barbellArticleId, new Article(barbellArticleId, "Скидка на штанги!", "Весь декабрь штанга будет продаваться со скидкой -15%"));
     }
 
     public Collection<Product> getAllProducts() {

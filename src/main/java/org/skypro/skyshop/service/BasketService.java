@@ -14,27 +14,27 @@ import java.util.stream.Collectors;
 
 @Service
 public class BasketService {
-    private final ProductBasket basket;
+    private final ProductBasket productBasket;
     private final StorageService storageService;
 
     @Autowired
-    public BasketService(ProductBasket basket, StorageService storageService) {
-        this.basket = basket;
+    public BasketService(ProductBasket productBasket, StorageService storageService) {
+        this.productBasket = productBasket;
         this.storageService = storageService;
     }
 
-    public void addProductToBasket(UUID productId) {
-        Product product = storageService.getProductById(productId)
-                .orElseThrow(() -> new IllegalArgumentException("Товар с ID " + productId + " не найден"));
-        basket.addProduct(productId);
+    public void addProductToBasket(UUID id) {
+        storageService.getProductById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Товар с ID " + id + " не найден"));
+        productBasket.addProduct(id);
     }
 
     public UserBasket getUserBasket() {
-        List<BasketItem> items = basket.getItems().entrySet().stream()
+        List<BasketItem> items = productBasket.getItems().entrySet().stream()
                 .map(entry -> {
-                    UUID productId = entry.getKey();
+                    UUID id = entry.getKey();
                     int quantity = entry.getValue();
-                    Product product = storageService.getProductById(productId).orElse(null);
+                    Product product = storageService.getProductById(id).orElse(null);
                     if (product != null) {
                         return new BasketItem(product, quantity);
                     }

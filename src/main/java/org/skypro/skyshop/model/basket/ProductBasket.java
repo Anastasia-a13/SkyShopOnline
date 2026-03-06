@@ -13,9 +13,9 @@ import java.util.UUID;
 public class ProductBasket {
     private final Map<UUID, Integer> items = new HashMap<>();
 
-    public void addProduct(UUID productId) {
-        items.computeIfAbsent(productId, k -> 0);
-        items.put(productId, items.get(productId) + 1);
+    public void addProduct(UUID id) {
+        items.computeIfAbsent(id, k -> 0);
+        items.put(id, items.get(id) + 1);
     }
 
     public Map<UUID, Integer> getItems() {
