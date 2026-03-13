@@ -24,8 +24,7 @@ public class BasketService {
     }
 
     public void addProductToBasket(UUID id) {
-        storageService.getProductById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Товар с ID " + id + " не найден"));
+        storageService.getProductByIdOrThrow(id);
         productBasket.addProduct(id);
     }
 
@@ -34,7 +33,7 @@ public class BasketService {
                 .map(entry -> {
                     UUID id = entry.getKey();
                     int quantity = entry.getValue();
-                    Product product = storageService.getProductById(id).orElse(null);
+                    Product product = storageService.getProductByIdOrThrow(id);
                     if (product != null) {
                         return new BasketItem(product, quantity);
                     }
